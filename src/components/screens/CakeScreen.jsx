@@ -3,7 +3,7 @@ import { SectionShell } from '@/components/ui/SectionShell';
 import { getParticleApi } from '@/components/effects/ParticleCanvas';
 import { scrollToId } from '@/hooks/useLenis';
 
-export function CakeScreen() {
+export function CakeScreen({ onBirthdayStart }) {
   const [blown, setBlown] = useState(false);
   const birthdayMusic = useRef(null);
 
@@ -11,6 +11,10 @@ export function CakeScreen() {
     if (blown) return;
 
     // 🎵 Start birthday music
+    // ⏹ Stop A Thousand Years
+  if (onBirthdayStart) {
+    onBirthdayStart();
+  }
     if (!birthdayMusic.current) {
       birthdayMusic.current = new Audio('/music/Happy_birthday.mp3');
       birthdayMusic.current.volume = 0.8;
