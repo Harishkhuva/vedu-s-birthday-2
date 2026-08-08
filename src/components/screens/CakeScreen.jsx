@@ -1,19 +1,67 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SectionShell } from '@/components/ui/SectionShell';
 import { getParticleApi } from '@/components/effects/ParticleCanvas';
 import { scrollToId } from '@/hooks/useLenis';
 
 export function CakeScreen() {
   const [blown, setBlown] = useState(false);
+  const birthdayMusic = useRef(null);
 
   function blow() {
     if (blown) return;
+
+    // 🎵 Start birthday music
+    if (!birthdayMusic.current) {
+      birthdayMusic.current = new Audio('/music/Happy_birthday.mp3');
+      birthdayMusic.current.volume = 0.8;
+    }
+
+    birthdayMusic.current.currentTime = 0;
+
+    birthdayMusic.current
+      .play()
+      .catch((error) => {
+        console.log('Birthday music could not start:', error);
+      });
+
     setBlown(true);
+
     const api = getParticleApi();
-    api?.confetti(window.innerWidth / 2, window.innerHeight / 2, 180);
-    setTimeout(() => api?.hearts(window.innerWidth / 2, window.innerHeight * 0.45, 40), 300);
-    setTimeout(() => api?.firework(window.innerWidth * 0.3, window.innerHeight * 0.35), 500);
-    setTimeout(() => api?.firework(window.innerWidth * 0.7, window.innerHeight * 0.4), 800);
+
+    api?.confetti(
+      window.innerWidth / 2,
+      window.innerHeight / 2,
+      180
+    );
+
+    setTimeout(
+      () =>
+        api?.hearts(
+          window.innerWidth / 2,
+          window.innerHeight * 0.45,
+          40
+        ),
+      300
+    );
+
+    setTimeout(
+      () =>
+        api?.firework(
+          window.innerWidth * 0.3,
+          window.innerHeight * 0.35
+        ),
+      500
+    );
+
+    setTimeout(
+      () =>
+        api?.firework(
+          window.innerWidth * 0.7,
+          window.innerHeight * 0.4
+        ),
+      800
+    );
+
     setTimeout(() => scrollToId('wish'), 2200);
   }
 

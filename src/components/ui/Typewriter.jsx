@@ -1,22 +1,59 @@
+import { useEffect, useRef } from 'react';
 import { useTypewriter } from '@/hooks/useTypewriter';
-export function Typewriter({ lines, className = '', typeSpeed = 55, lineDelay = 700, startDelay = 300, loop = false, loopPause = 3000, onDone, showCaret = true, }) {
-    const { display, done } = useTypewriter(lines, {
-        typeSpeed,
-        lineDelay,
-        startDelay,
-        loop,
-        loopPause,
-    });
-    // fire onDone once
-    if (done && onDone) {
-        queueMicrotask(() => onDone());
+
+export function Typewriter({
+  lines,
+  className = '',
+  typeSpeed = 75,
+  lineDelay = 500,
+  startDelay = 300,
+  loop = false,
+  loopPause = 3000,
+  onDone,
+  onProgress,
+  showCaret = true,
+}) {
+  const { display, done } = useTypewriter(lines, {
+    typeSpeed,
+    lineDelay,
+    startDelay,
+    loop,
+    loopPause,
+    onProgress,
+  });
+
+  // Prevent onDone from firing multiple times
+  const hasCalledDone = useRef(false);
+
+  useEffect(() => {
+    if (done && onDone && !hasCalledDone.current) {
+      hasCalledDone.current = true;
+      onDone();
     }
-    return (<div className={className} aria-live="polite">
+
+    if (!done) {
+      hasCalledDone.current = false;
+    }
+  }, [done, onDone]);
+
+  return (
+    <>
       {display.map((line, i) => {
-            const isLast = i === display.length - 1;
-            return (<p key={i} className={`whitespace-pre-wrap ${isLast && showCaret && !done ? 'tw-caret' : ''}`}>
+        const isLast = i === display.length - 1;
+
+        return (
+          <p
+            key={i}
+            className={`whitespace-pre-wrap ${className} ${
+              isLast && showCaret && !done
+                ? 'tw-caret'
+                : ''
+            }`}
+          >
             {line}
-          </p>);
-        })}
-    </div>);
+          </p>
+        );
+      })}
+    </>
+  );
 }

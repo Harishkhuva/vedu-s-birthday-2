@@ -1,11 +1,8 @@
 import { SectionShell } from '@/components/ui/SectionShell';
 import { Typewriter } from '@/components/ui/Typewriter';
 const LINES = [
-    'Subah se shaam ho gayi...',
-    'Shaam se raat...',
-    'Zindagi chal to rahi hai...',
-    'Par pata nahi...',
-    'jee kyun nahi ja rahi.',
+    'Duniya mein itne khoobsurat chehre hain,',
+    'par nazar aaj bhi tum par hi rukti hai. 😜',
 ];
 export function WritingScreen() {
     return (<SectionShell id="writing" reveal={false} petals sparkles background={<div className="pointer-events-none absolute inset-0" style={{
@@ -23,7 +20,7 @@ export function WritingScreen() {
             borderRadius: '6px',
             boxShadow: 'inset 0 0 40px rgba(183,110,121,0.15)',
         }}/>
-        <p className="mb-6 text-center font-script text-xl text-blush-700/70">kuch alfaaz</p>
+        <p className="mb-6 text-center font-script text-xl text-blush-700/70">pata nahi kyun...</p>
         <Typewriter lines={LINES} typeSpeed={75} lineDelay={1000} className="font-display text-2xl leading-[1.9] text-blush-700 sm:text-3xl"/>
         <p className="mt-10 text-right font-script text-lg text-blush-700/60">— for you</p>
       </div>

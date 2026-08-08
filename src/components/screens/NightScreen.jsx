@@ -3,13 +3,9 @@ import { Typewriter } from '@/components/ui/Typewriter';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Stars, Fireflies, Sparkles } from '@/components/effects';
 const LINES = [
-    'Har koi kehta hai,',
-    '"Main tere saath hoon."',
-    'Lekin raat jitni gehri hoti hai...',
-    'utna hi ehsaas hota hai...',
-    'aakhir mein insaan',
-    'apne dard ke saath',
-    'akela hi hota hai.',
+    '"Kuch log door hokar bhi,"',
+    'dil ke sabse kareeb rehte hain...',
+    'bas unse baat karne ka haq nahi rehta.',
 ];
 export function NightScreen() {
     return (<SectionShell id="night" reveal={false} background={<>
@@ -31,7 +27,7 @@ export function NightScreen() {
             }}/>
         </>}>
       <GlassCard dark glow className="mx-auto max-w-2xl px-8 py-14 text-center sm:px-14 sm:py-20">
-        <p className="mb-8 font-script text-xl text-blush-200/80">raat kehta hai...</p>
+        <p className="mb-8 font-script text-xl text-blush-200/80">shayad...</p>
         <Typewriter lines={LINES} typeSpeed={70} lineDelay={1000} className="font-display text-2xl italic leading-[1.8] text-blush-100 sm:text-3xl"/>
       </GlassCard>
     </SectionShell>);

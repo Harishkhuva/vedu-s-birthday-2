@@ -29,7 +29,9 @@ body {
 body {
   cursor: none;
 }
-
+.object-cover{
+  object-position: top;
+}
 @media (max-width: 768px) {
   body {
     cursor: auto;
