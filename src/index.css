@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blush-50: #fff5f7;
+  --blush-100: #fadadd;
+  --blush-200: #ffc0cb;
+  --blush-300: #f8bbd0;
+  --blush-600: #e91e63;
+  --rose-gold: #b76e79;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--blush-50);
+  color: #6b1f3a;
+  font-family: 'Poppins', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background: rgba(233, 30, 99, 0.2);
+  color: #6b1f3a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff5f7;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f8bbd0, #e91e63);
+  border-radius: 999px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom cursor */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #e91e63;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, opacity 0.2s ease;
+  mix-blend-mode: normal;
+}
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(233, 30, 99, 0.55);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, width 0.18s ease, height 0.18s ease, border-color 0.18s ease;
+}
+.cursor-ring.hovering {
+  width: 64px;
+  height: 64px;
+  border-color: rgba(233, 30, 99, 0.9);
+  background: rgba(233, 30, 99, 0.08);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+.glass-dark {
+  background: rgba(43, 12, 28, 0.42);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 192, 203, 0.22);
+}
+
+/* Gradient text */
+.text-gradient-rose {
+  background: linear-gradient(120deg, #e91e63 0%, #b76e79 40%, #e91e63 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-gold {
+  background: linear-gradient(120deg, #d4af6a 0%, #f7e7ce 50%, #b76e79 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer */
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Premium button */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+}
+.btn-premium:hover::before {
+  transform: translateX(100%);
+}
+.btn-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -10px rgba(233, 30, 99, 0.55);
+}
+
+/* Typewriter caret */
+.tw-caret::after {
+  content: '|';
+  margin-left: 2px;
+  animation: blink 0.9s steps(1) infinite;
+  color: #e91e63;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Polaroid */
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 40px;
+  box-shadow: 0 10px 30px -8px rgba(233, 30, 99, 0.3);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.polaroid:hover {
+  box-shadow: 0 25px 55px -10px rgba(233, 30, 99, 0.5);
+}
+
+/* 3D card */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lightbox fade */
+.lb-fade {
+  animation: lbFade 0.4s ease both;
+}
+@keyframes lbFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Rain */
+.raindrop {
+  position: absolute;
+  top: -10%;
+  width: 1.5px;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, rgba(248, 187, 208, 0.7));
+  animation: rainFall linear infinite;
+}
+@keyframes rainFall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Firefly */
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #fff3b0;
+  box-shadow: 0 0 12px 3px rgba(255, 243, 176, 0.8);
+  animation: fireflyFloat ease-in-out infinite;
+}
+@keyframes fireflyFloat {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(30px, -40px) scale(1);
+  }
+}
+
+/* Petal */
+.petal {
+  position: absolute;
+  top: -5%;
+  pointer-events: none;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0% {
+    transform: translateY(-5vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift, 80px)) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* Butterfly wing flap */
+.wing {
+  transform-origin: center;
+  animation: flap 0.25s ease-in-out infinite alternate;
+}
+@keyframes flap {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(70deg);
+  }
+}
+
+/* Confetti / fireworks base handled in JS */
+
+/* Hide scrollbar on lightbox scroll lock */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Aurora */
+.aurora-layer {
+  position: absolute;
+  inset: -20%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
